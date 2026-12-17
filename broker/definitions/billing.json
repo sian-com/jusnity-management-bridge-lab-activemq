@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "billing",
+  "objects": [
+    {
+      "id": "billing-pool",
+      "factory": "link_pool",
+      "args": {
+        "size": 2
+      }
+    },
+    {
+      "id": "billing-node",
+      "factory": "link_node",
+      "args": {
+        "peer": "billing.example.invalid:61000"
+      }
+    }
+  ]
+}

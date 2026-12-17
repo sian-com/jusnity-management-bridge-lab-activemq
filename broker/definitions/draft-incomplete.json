@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "draft-incomplete",
+  "objects": [
+    {
+      "id": "draft-pool",
+      "factory": "link_pool",
+      "args": {
+        "size": 1
+      }
+    },
+    {
+      "id": "draft-note",
+      "factory": "marker_note",
+      "args": {}
+    }
+  ]
+}

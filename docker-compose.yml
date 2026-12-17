@@ -1,0 +1,48 @@
+name: jusnity-management-bridge-lab
+
+services:
+  # 入口。48100 は公開の入口、48101 は管理用の入口（管理用ネットワークの役）
+  gateway:
+    image: nginx:1.28-alpine
+    volumes:
+      - ./gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48100}:8080"
+      - "127.0.0.1:${LAB_ADMIN_PORT:-48101}:8081"
+    networks:
+      - edge
+      - backend
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  # 教材用の最小メッセージ中継アプリ（キューと接続先の一覧を持つだけ）
+  broker:
+    build: ./broker
+    environment:
+      BRIDGE_TOKEN_MONITOR: ${LAB_TOKEN_MONITOR:-tok_monitor_demo}
+      BRIDGE_TOKEN_OPERATOR: ${LAB_TOKEN_OPERATOR:-tok_operator_demo}
+      BRIDGE_TOKEN_ADMIN: ${LAB_TOKEN_ADMIN:-tok_admin_demo}
+    volumes:
+      - ./broker/definitions:/app/definitions:ro
+    networks:
+      - backend
+      - outside
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+
+  # 組織の外にあるサーバーの役（遠隔の構成定義を置き、アクセスログを残す）
+  collector:
+    image: nginx:1.28-alpine
+    volumes:
+      - ./collector/definitions:/usr/share/nginx/html/definitions:ro
+    networks:
+      - outside
+
+networks:
+  edge: {}
+  backend: {}
+  outside: {}

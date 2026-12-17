@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "warehouse",
+  "objects": [
+    {
+      "id": "warehouse-pool",
+      "factory": "link_pool",
+      "args": {
+        "size": 4
+      }
+    },
+    {
+      "id": "warehouse-node",
+      "factory": "link_node",
+      "args": {
+        "peer": "warehouse.example.invalid:61000"
+      }
+    }
+  ]
+}

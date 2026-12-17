@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "relay",
+  "objects": [
+    {
+      "id": "relay-note",
+      "factory": "marker_note",
+      "args": {}
+    },
+    {
+      "id": "relay-pool",
+      "factory": "link_pool",
+      "args": {
+        "size": 1
+      }
+    },
+    {
+      "id": "relay-node",
+      "factory": "link_node",
+      "args": {
+        "peer": "relay.example.invalid:61000"
+      }
+    }
+  ]
+}

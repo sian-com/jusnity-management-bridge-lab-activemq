@@ -1,0 +1,10 @@
+{
+  "commands": ["list", "read"],
+  "allow": [
+    {
+      "target": "lab.broker:*",
+      "operations": ["*"],
+      "roles": ["*"]
+    }
+  ]
+}
