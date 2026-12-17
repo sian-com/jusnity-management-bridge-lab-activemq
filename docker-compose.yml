@@ -1,4 +1,4 @@
-name: jusnity-management-bridge-lab
+name: jusnity-management-bridge-lab-main
 
 services:
   # 入口。48100 は公開の入口、48101 は管理用の入口（管理用ネットワークの役）
